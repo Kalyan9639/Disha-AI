@@ -1,0 +1,38 @@
+import { auth } from '@clerk/nextjs/server';
+import Link from 'next/link';
+import { Suspense } from 'react';
+import { DashboardClient } from '@/components/DashboardClient';
+import { isClerkConfigured } from '@/lib/auth';
+
+export default async function DashboardPage() {
+  if (!isClerkConfigured()) {
+    return (
+      <div className="mx-auto max-w-xl px-4 py-24 text-center">
+        <h1 className="font-display text-2xl font-bold text-[#181614]">Sign-in unavailable</h1>
+        <p className="mt-3 text-[14px] text-[#524D45]">
+          Saved journeys are temporarily unavailable right now.
+        </p>
+        <Link
+          href="/"
+          className="mt-6 inline-flex h-10 items-center rounded-full bg-[#1E4D3B] px-5 text-[13px] font-semibold text-[#F7F4ED]"
+        >
+          Back to home
+        </Link>
+      </div>
+    );
+  }
+
+  await auth.protect();
+
+  return (
+    <Suspense
+      fallback={
+        <div className="mx-auto max-w-5xl px-6 py-16">
+          <div className="h-10 w-64 animate-pulse rounded-lg bg-[#EFEAE0]" />
+        </div>
+      }
+    >
+      <DashboardClient />
+    </Suspense>
+  );
+}

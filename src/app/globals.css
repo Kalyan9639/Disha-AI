@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-paper: #f7f4ed;
+  --color-linen: #efeae0;
+  --color-card: #ffffff;
+  --color-ink: #181614;
+  --color-ink-body: #4b463f;
+  --color-ink-muted: #787166;
+  --color-pine: #1e4d3b;
+  --color-pine-dark: #163b2d;
+  --color-clay: #c95632;
+  --color-clay-soft: #fbede7;
+  --color-marigold: #b87b12;
+  --color-marigold-soft: #fdf4de;
+  --color-sage: #255f47;
+  --color-sage-soft: #e6f1eb;
+  --color-hairline: #e4ddd0;
+  --color-hairline-strong: #d3cab9;
+  --font-display: var(--font-display-face), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: var(--font-sans-face), "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #f7f4ed;
+  color: #181614;
+}
+
+body {
+  background-color: #f7f4ed;
+  color: #181614;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Clean solid warm paper surface — zero muddy corner gradients */
+.paper-hero-bg {
+  background-color: #f8f6f1;
+}
+
+/* Gentle graph-paper dots for tactile craft feel */
+.paper-dots {
+  background-image: radial-gradient(rgba(24, 22, 20, 0.085) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 46%, black 10%, transparent 78%);
+}
+
+/* Smooth infinite marquee strip */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Gentle sticker float */
+@keyframes sticker-float-a {
+  0%, 100% {
+    transform: translateY(0px) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(-2.5deg);
+  }
+}
+
+@keyframes sticker-float-b {
+  0%, 100% {
+    transform: translateY(0px) rotate(3deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(4.5deg);
+  }
+}
+
+@keyframes sticker-float-c {
+  0%, 100% {
+    transform: translateY(0px) rotate(2.5deg);
+  }
+  50% {
+    transform: translateY(6px) rotate(1deg);
+  }
+}
+
+@keyframes sticker-float-d {
+  0%, 100% {
+    transform: translateY(0px) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(7px) rotate(-1.5deg);
+  }
+}
+
+.sticker-a {
+  animation: sticker-float-a 6.5s ease-in-out infinite;
+}
+.sticker-b {
+  animation: sticker-float-b 7.2s ease-in-out infinite;
+}
+.sticker-c {
+  animation: sticker-float-c 6.8s ease-in-out infinite;
+}
+.sticker-d {
+  animation: sticker-float-d 7.6s ease-in-out infinite;
+}
+
+/* Audio equalizer bars */
+@keyframes eq-bounce {
+  0%, 100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eq-bounce 1.2s ease-in-out infinite;
+}
+
+/* Soft editorial card elevation */
+.editorial-card {
+  background: #ffffff;
+  border: 1px solid #e4ddd0;
+  box-shadow:
+    0 1px 2px rgba(24, 22, 20, 0.04),
+    0 14px 34px -20px rgba(24, 22, 20, 0.14);
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #f7f4ed;
+}
+::-webkit-scrollbar-thumb {
+  background: #d3cab9;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b5ab99;
+}
