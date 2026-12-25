@@ -39,6 +39,11 @@ Desktop.ini
 .vscode/*
 !.vscode/extensions.json
 
+# Local-only notes & plans (kept on disk, not pushed to GitHub)
+AGENTS.md
+implementation_plan.md
+technical_implementation_plan.md
+
 # Misc / TypeScript / Deploy / Auth caches
 *.tsbuildinfo
 next-env.d.ts
