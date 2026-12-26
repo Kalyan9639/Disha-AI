@@ -1,12 +1,29 @@
 import fs from 'node:fs/promises';
+import { NextResponse } from 'next/server';
 import { getStore } from '@/lib/db';
+import { SupabaseStore } from '@/lib/db/supabase-store';
 
 export async function GET(
   req: Request,
   context: { params: Promise<{ name: string }> }
 ) {
   const { name } = await context.params;
-  const filePath = getStore().getPodcastFilePath(name);
+  const store = getStore();
+
+  // Supabase Storage: redirect to a short-lived signed URL for zero-copy byte-range streaming
+  if (store instanceof SupabaseStore) {
+    const signedUrl = await store.getPodcastSignedUrl(name, 3600);
+    if (!signedUrl) {
+      return new Response('Podcast audio not found', { status: 404 });
+    }
+    return NextResponse.redirect(signedUrl, {
+      status: 302,
+      headers: { 'Cache-Control': 'private, max-age=1800' },
+    });
+  }
+
+  // Local fallback: serve directly from `.local-data/podcasts/`
+  const filePath = store.getPodcastFilePath(name);
   if (!filePath) {
     return new Response('Invalid filename', { status: 400 });
   }

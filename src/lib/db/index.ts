@@ -1,15 +1,35 @@
 import { LocalJsonStore } from './local-store';
+import { SupabaseStore } from './supabase-store';
 
-let singleton: LocalJsonStore | null = null;
+export type AppStore = LocalJsonStore | SupabaseStore;
+
+let singleton: AppStore | null = null;
+let cachedMode: 'supabase' | 'local' | null = null;
+
+export function isSupabaseConfigured(): boolean {
+  return Boolean(
+    process.env.SUPABASE_URL?.trim() && process.env.SUPABASE_SERVICE_ROLE_KEY?.trim()
+  );
+}
 
 /**
- * Returns the local file-based database store (`.local-data/db.json` + `.local-data/podcasts/*.wav`).
- * Guest previews are intentionally NEVER written here — they live only in the browser cache.
+ * Automatically selects Supabase Postgres + Storage when SUPABASE_URL and
+ * SUPABASE_SERVICE_ROLE_KEY are configured; otherwise falls back to LocalJsonStore.
+ * Guest previews on `/` are never written to either store.
  */
-export function getStore(): LocalJsonStore {
-  if (!singleton) {
-    singleton = new LocalJsonStore();
+export function getStore(): AppStore {
+  const mode: 'supabase' | 'local' = isSupabaseConfigured() ? 'supabase' : 'local';
+  if (singleton && cachedMode === mode) {
+    return singleton;
   }
+  cachedMode = mode;
+  singleton =
+    mode === 'supabase'
+      ? new SupabaseStore(
+          process.env.SUPABASE_URL!.trim(),
+          process.env.SUPABASE_SERVICE_ROLE_KEY!.trim()
+        )
+      : new LocalJsonStore();
   return singleton;
 }
 

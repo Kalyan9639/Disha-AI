@@ -454,7 +454,7 @@ export class LocalJsonStore {
     const ext = input.codec === 'mp3' ? 'mp3' : 'wav';
     const id = crypto.randomUUID();
     const filename = `${id}.${ext}`;
-    const filePath = path.join(this.podcastsDir, filename);
+    const filePath = path.join(/*turbopackIgnore: true*/ this.podcastsDir, filename);
     await fs.writeFile(filePath, audioBuffer);
 
     return withLock(async () => {
