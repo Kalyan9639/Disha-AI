@@ -103,7 +103,7 @@ All prices below come directly from **Sarvam AI's published Pay-As-You-Go rates 
 | Path discovery (query planner + synthesis) | ₹0.09 | ₹0.09 | ₹0.09 |
 | Roadmap generation (1 locked path) | ₹0.06 | ₹0.06 | ₹0.06 |
 | 9 lesson guides (`skill_notes`) | ₹0.38 | ₹0.38 | ₹0.38 |
-| 9 `gemma4` English master scripts | ₹1.12 | ₹1.93 | ₹2.78 |
+| 9 English master scripts | ₹1.12 | ₹1.93 | ₹2.78 |
 | 9 `bulbul:v4-flash` MP3 syntheses | ₹74.25 | ₹148.50 | ₹223.20 |
 | **Total — English journey** | **~₹75.90** | **~₹150.96** | **~₹226.51** |
 | + 9 `mayura:v1` audio translations *(non-English only)* | +₹74.25 | +₹148.50 | +₹223.20 |
