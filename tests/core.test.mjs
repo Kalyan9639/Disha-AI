@@ -175,7 +175,7 @@ Objection handling | Deal closing`;
 });
 
 test('LocalJsonStore persists multi-journey, multi-path caching, and ordered thread comments', async () => {
-  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'disha-ai-test-'));
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'selfbuilt-test-'));
   try {
     const store = new LocalJsonStore(tmpDir);
     const journey = await store.createJourney({

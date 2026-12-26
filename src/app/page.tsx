@@ -135,7 +135,7 @@ export default async function HomePage() {
                 Typical course apps
               </div>
               <div className="border-l border-[#E4DDD0] px-5 py-3.5 text-[#8A5A0A]">
-                Disha AI
+                SelfBuilt
               </div>
             </div>
 
@@ -179,7 +179,7 @@ export default async function HomePage() {
       <footer className="border-t border-[#E4DDD0] bg-[#EFEAE0]/50 py-8">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-3 px-4 text-[12.5px] text-[#787166] sm:flex-row sm:items-center sm:px-6">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="font-semibold text-[#181614]">Disha AI</span>
+            <span className="font-semibold text-[#181614]">SelfBuilt</span>
             <span>·</span>
             <span>Built for the Sarvam AI Year-End Hackathon</span>
           </div>

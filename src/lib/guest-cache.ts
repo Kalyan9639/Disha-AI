@@ -3,7 +3,7 @@
 import type { CareerPath, PathSource } from './db/types';
 import type { LangStyleKey } from './languages';
 
-const GUEST_PREVIEW_KEY = 'disha_ai_guest_preview_v1';
+const GUEST_PREVIEW_KEY = 'selfbuilt_guest_preview_v1';
 
 export interface GuestPreviewData {
   goalText: string;

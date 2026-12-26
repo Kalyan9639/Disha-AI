@@ -213,7 +213,7 @@ export function AudioLibraryClient() {
                     </Link>
                     <a
                       href={item.podcast.audioUrl}
-                      download={`disha-ai-${langCfg.key}.${item.podcast.codec || 'mp3'}`}
+                      download={`selfbuilt-${langCfg.key}.${item.podcast.codec || 'mp3'}`}
                       aria-label="Download episode"
                       className="flex h-8.5 w-8.5 items-center justify-center rounded-full border border-[#DDD5C5] bg-white text-[#524D45] hover:bg-[#F1EDE4]"
                     >

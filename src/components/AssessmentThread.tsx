@@ -149,7 +149,7 @@ export function AssessmentThread({
           </span>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-semibold text-[14px] text-[#181614]">Disha Mentor</span>
+              <span className="font-semibold text-[14px] text-[#181614]">SelfBuilt Mentor</span>
               <span className="text-[12px] text-[#787166]">
                 {assessment
                   ? assessment.mode === 'ai_evaluated'
@@ -285,7 +285,7 @@ export function AssessmentThread({
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2 text-[12px]">
                     <span className="font-semibold text-[#181614]">
-                      {isMentor ? 'Disha Mentor' : 'You'}
+                      {isMentor ? 'SelfBuilt Mentor' : 'You'}
                     </span>
                     <span className="text-[#787166]">
                       · {c.commentKind === 'submission' ? 'Attempt' : c.commentKind === 'evaluation' ? 'Review' : c.commentKind === 'question' ? 'Doubt' : 'Reply'}

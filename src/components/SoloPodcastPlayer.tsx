@@ -226,7 +226,7 @@ export function SoloPodcastPlayer({
               </button>
               <a
                 href={activePodcast.audioUrl}
-                download={`disha-ai-${langCfg.key}-${durationMinutes}m.${activePodcast.codec || 'mp3'}`}
+                download={`selfbuilt-${langCfg.key}-${durationMinutes}m.${activePodcast.codec || 'mp3'}`}
                 aria-label="Download episode"
                 className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#D8D0C0] bg-white text-[#4B463F] hover:bg-[#F1EDE4]"
               >

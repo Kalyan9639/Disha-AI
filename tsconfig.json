@@ -37,6 +37,8 @@
   ],
   "exclude": [
     "node_modules",
-    ".local-data"
+    ".local-data",
+    "video-intro",
+    "brand"
   ]
 }

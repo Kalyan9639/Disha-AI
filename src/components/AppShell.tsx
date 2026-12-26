@@ -67,7 +67,7 @@ export function AppShell({
           href="/"
           onClick={() => setDrawerOpen(false)}
           className="transition-opacity hover:opacity-80"
-          title="Open Disha AI home"
+          title="Open SelfBuilt home"
         >
           <BrandLogo />
         </Link>

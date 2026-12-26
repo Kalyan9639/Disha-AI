@@ -16,7 +16,7 @@ const WAVE_BARS = [0.35, 0.72, 0.52, 0.94, 0.62, 0.85, 0.42, 0.98, 0.58, 0.78, 0
 
 /**
  * Tactile layered workspace snapshot for the right side of the hero.
- * Zero heavy text, zero flowchart diagrams — immediately shows the calm craft of Disha AI.
+ * Zero heavy text, zero flowchart diagrams — immediately shows the calm craft of SelfBuilt.
  */
 export function HeroShowcaseVisual() {
   const [playing, setPlaying] = useState(true);

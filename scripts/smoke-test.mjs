@@ -37,7 +37,7 @@ async function check(name, fn) {
 }
 
 async function main() {
-  console.log('--- Disha AI Live API Smoke Test ---');
+  console.log('--- SelfBuilt Live API Smoke Test ---');
 
   await check('Tavily live search (1 credit)', async () => {
     if (!TAVILY_KEY) throw new Error('TAVILY_API_KEY not set');
@@ -109,7 +109,7 @@ async function main() {
       },
       body: JSON.stringify({
         model: 'bulbul:v4-flash',
-        text: 'नमस्ते, welcome to Disha AI.',
+        text: 'नमस्ते, welcome to SelfBuilt.',
         target_language_code: 'hi-IN',
         speaker: 'shubh_enhi_companion',
         output_audio_codec: 'linear16',

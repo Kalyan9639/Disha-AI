@@ -36,7 +36,7 @@ export function TopNav({ clerkConfigured }: { clerkConfigured: boolean }) {
             Sample journey
           </Link>
           <Link href="/#why" className="transition-colors hover:text-[#181614]">
-            Why Disha
+            Why SelfBuilt
           </Link>
         </nav>
 

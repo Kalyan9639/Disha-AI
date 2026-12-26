@@ -43,6 +43,9 @@ Desktop.ini
 AGENTS.md
 implementation_plan.md
 technical_implementation_plan.md
+product_upgrade_implementation_plan.md
+/video-intro/
+/brand/
 
 # Misc / TypeScript / Deploy / Auth caches
 *.tsbuildinfo

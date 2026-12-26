@@ -66,7 +66,7 @@ export function BentoShowcase() {
           Skips outdated commodity gigs automatically
         </h3>
         <p className="mt-1.5 max-w-md text-[13.5px] leading-relaxed text-[#524D45]">
-          Low-barrier jobs like basic copywriting or data entry are replaced fastest. Disha pushes toward human judgment, accountability, and craft.
+          Low-barrier jobs like basic copywriting or data entry are replaced fastest. SelfBuilt pushes toward human judgment, accountability, and craft.
         </p>
         <div className="mt-5 flex flex-wrap gap-2 text-[12px]">
           <span className="rounded-lg bg-[#EFEAE0] px-2.5 py-1.5 text-[#787166] line-through">

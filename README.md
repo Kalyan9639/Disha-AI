@@ -1,6 +1,8 @@
 <div align="center">
 
-# Disha AI
+<img src="./src/app/icon.svg" width="68" height="68" alt="SelfBuilt Kigumi Joinery logo" />
+
+# SelfBuilt
 
 **Turn your freedom and income goal into one committed, practical roadmap.**
 
@@ -12,13 +14,17 @@ Built for the **Sarvam AI Year-End Hackathon (Dec 25 – Dec 30, 2026)** · **Re
 ![Clerk](https://img.shields.io/badge/Auth-Clerk-181614?style=flat-square)
 ![Sarvam AI](https://img.shields.io/badge/AI-6%20Sarvam%20Models-B87914?style=flat-square)
 
+<br />
+
+<img src="./src/app/opengraph-image.png" width="760" alt="SelfBuilt social link preview banner" />
+
 </div>
 
 ---
 
-## Why Disha AI?
+## Why SelfBuilt?
 
-Most career and learning tools push people toward outdated tutorials, endless playlists, or one rigid 9-to-5 box. **Disha AI** helps learners in India work backward from the life and monthly income they actually want — then focus on **one** practical, modern path they can master step by step, in the language they think in.
+Most career and learning tools push people toward outdated tutorials, endless playlists, or one rigid 9-to-5 box. **SelfBuilt** helps learners in India work backward from the life and monthly income they actually want — then focus on **one** practical, modern path they can master step by step, in the language they think in.
 
 - **Start from your real goal:** Speak or type what you want (e.g., *"I want flexible remote income of ₹80,000+/month from my hometown without coding all day."*).
 - **Skip outdated hype:** Live web research (last 12 months) filters out spam domains and low-barrier commodity gigs like basic copywriting or data entry.
@@ -28,7 +34,7 @@ Most career and learning tools push people toward outdated tutorials, endless pl
 
 ---
 
-## How to Use Disha AI
+## How to Use SelfBuilt
 
 ### For Guests (No Sign-In Required)
 1. Open the home page (`/`).
@@ -134,6 +140,7 @@ All prices below come directly from **Sarvam AI's published Pay-As-You-Go rates 
    - `TAVILY_API_KEY` — from [tavily.com](https://tavily.com)
    - `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` — from [dashboard.clerk.com](https://dashboard.clerk.com)
    - `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` — from **Supabase → Project Settings → API** *(optional; if omitted, the app falls back to `.local-data/db.json`)*
+   - `NEXT_PUBLIC_APP_URL` — canonical public HTTPS URL used for Open Graph / Twitter / Discord / WhatsApp link previews *(optional; falls back automatically to `VERCEL_PROJECT_PRODUCTION_URL`)*
 
 3. **Create the Supabase schema & private `podcasts` bucket**
    Run the SQL schema once in **Supabase → SQL Editor**. Because Clerk handles auth, all tables enable RLS with zero public/anon policies and are accessed strictly server-side using `SUPABASE_SERVICE_ROLE_KEY`.
