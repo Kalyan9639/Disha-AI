@@ -1,0 +1,35 @@
+Proprietary License — All Rights Reserved
+
+Copyright (c) 2026 Maddala Kalyan Sai Prasad. All rights reserved.
+
+This repository ("Disha AI") is NOT open-source software.
+
+1. Permitted Evaluation Use
+   This source code is made publicly viewable on GitHub solely for:
+   - Viewing through GitHub's standard platform functionality in accordance
+     with GitHub's Terms of Service; and
+   - Reviewing, verifying, and running locally for evaluation and judging in
+     the Sarvam AI Year-End Hackathon (2026).
+
+2. Restrictions
+   Except as expressly permitted above, no person or entity may copy, modify,
+   merge, publish, distribute, sublicense, sell, host, deploy, or create
+   derivative works from any part of this software — including source code,
+   prompts, schemas, documentation, or design assets — for commercial or
+   non-commercial purposes without the prior written permission of the
+   copyright holder.
+
+3. Third-Party Components
+   Third-party open-source dependencies listed in package.json and external
+   services/APIs (including Sarvam AI, Next.js, Supabase, Clerk, and Tavily)
+   remain governed by their respective licenses and terms of service.
+
+4. No Warranty
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL
+   THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY
+   ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR ITS USE.
+
+For licensing or permission inquiries, contact the copyright holder via
+GitHub: https://github.com/Kalyan9639
