@@ -30,14 +30,34 @@ html {
   scroll-behavior: smooth;
   background-color: #f7f4ed;
   color: #181614;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   background-color: #f7f4ed;
   color: #181614;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Hide scrollbars cleanly for horizontal pill rails on mobile */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Comfortable touch interaction on controls */
+button,
+a,
+select,
+label {
+  touch-action: manipulation;
 }
 
 /* Clean solid warm paper surface — zero muddy corner gradients */
@@ -144,6 +164,20 @@ body {
   box-shadow:
     0 1px 2px rgba(24, 22, 20, 0.04),
     0 14px 34px -20px rgba(24, 22, 20, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .sticker-a,
+  .sticker-b,
+  .sticker-c,
+  .sticker-d,
+  .eq-bar {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 ::-webkit-scrollbar {

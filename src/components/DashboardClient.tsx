@@ -101,16 +101,16 @@ export function DashboardClient() {
       totalXp={totalXp}
       onJourneyCreated={() => void fetchJourneys()}
     >
-      <div className="mx-auto max-w-5xl px-4 py-10 sm:px-8 sm:py-12">
-        <div className="flex flex-col gap-3 border-b border-[#E5DFD2] pb-7 sm:flex-row sm:items-end sm:justify-between">
+      <div className="mx-auto max-w-5xl px-4 py-7 sm:px-8 sm:py-12">
+        <div className="flex flex-col gap-3 border-b border-[#E5DFD2] pb-6 sm:flex-row sm:items-end sm:justify-between sm:pb-7">
           <div>
             <span className="inline-flex items-center rounded-full border border-[#EAD4A2] bg-[#FDF4DF] px-2.5 py-0.5 text-[11.5px] font-semibold text-[#8A5A0A]">
               Workspace
             </span>
-            <h1 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#181614]">
+            <h1 className="mt-2 font-display text-[1.75rem] font-extrabold tracking-tight text-[#181614] sm:text-3xl">
               Your saved journeys
             </h1>
-            <p className="mt-1.5 text-[14.5px] text-[#524D45]">
+            <p className="mt-1.5 text-[14px] text-[#524D45] sm:text-[14.5px]">
               One committed path per goal. Click any journey to open its roadmap.
             </p>
           </div>
@@ -183,10 +183,10 @@ export function DashboardClient() {
                   <Link
                     href={`/journey/${journey.id}`}
                     aria-label={`Open roadmap for ${activePath ? activePath.title : journey.goalText}`}
-                    className="flex flex-1 flex-col p-6"
+                    className="flex flex-1 flex-col p-5 sm:p-6"
                   >
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex flex-wrap items-center gap-2">
+                    <div className="flex items-start justify-between gap-3 pr-10">
+                      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                         <span className="inline-flex items-center gap-1 rounded-full border border-[#EAD4A2] bg-[#FDF4DF] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#8A5A0A]">
                           <Sparkles className="h-3 w-3" />
                           {journey.xpTotal} XP
@@ -198,10 +198,9 @@ export function DashboardClient() {
                           </span>
                         )}
                       </div>
-                      <span className="h-7 w-7 shrink-0" />
                     </div>
 
-                    <h2 className="mt-3.5 font-display text-[18px] font-bold leading-snug text-[#181614] transition-colors group-hover:text-[#8A5A0A]">
+                    <h2 className="mt-3.5 font-display text-[17.5px] font-bold leading-snug text-[#181614] transition-colors group-hover:text-[#8A5A0A] sm:text-[18px]">
                       {activePath ? activePath.title : 'Choose your 1 path'}
                     </h2>
 
@@ -209,7 +208,7 @@ export function DashboardClient() {
                       &ldquo;{journey.goalText}&rdquo;
                     </p>
 
-                    <div className="mt-auto flex items-center justify-between border-t border-[#ECE6DA] pt-4 mt-5">
+                    <div className="mt-auto flex items-center justify-between border-t border-[#ECE6DA] pt-4">
                       <span className="font-mono text-[11px] text-[#787166]">
                         {new Date(journey.updatedAt).toLocaleDateString('en-IN')}
                       </span>
@@ -228,7 +227,7 @@ export function DashboardClient() {
                       void handleDelete(journey.id);
                     }}
                     aria-label="Delete journey"
-                    className="absolute right-4 top-6 z-10 rounded-lg p-1.5 text-[#8E8679] transition-colors hover:bg-[#FCECEB] hover:text-[#9A2D23] cursor-pointer"
+                    className="absolute right-3.5 top-4.5 z-10 flex h-8 w-8 items-center justify-center rounded-lg text-[#8E8679] transition-colors hover:bg-[#FCECEB] hover:text-[#9A2D23] sm:right-4 sm:top-5.5 cursor-pointer"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>

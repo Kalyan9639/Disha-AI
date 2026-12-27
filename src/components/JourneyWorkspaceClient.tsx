@@ -5,6 +5,8 @@ import {
   ArrowUpRight,
   BookOpen,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Clock,
   Flag,
   Loader2,
@@ -33,7 +35,17 @@ export function JourneyWorkspaceClient({ journeyId }: { journeyId: string }) {
   const [loading, setLoading] = useState(true);
   const [committingId, setCommittingId] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<'roadmap' | 'history'>('roadmap');
+  const [expandedPathIds, setExpandedPathIds] = useState<Set<string>>(() => new Set());
   const [error, setError] = useState<string | null>(null);
+
+  function toggleExpandedPath(id: string) {
+    setExpandedPathIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
 
   useEffect(() => {
     let mounted = true;
@@ -164,6 +176,7 @@ export function JourneyWorkspaceClient({ journeyId }: { journeyId: string }) {
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {journey.paths.map((p) => {
                 const busy = committingId === p.id;
+                const isExpanded = expandedPathIds.has(p.id);
                 return (
                   <EditorialCard key={p.id} className="flex flex-col p-5">
                     <span className="self-start rounded-full border border-[#BBE0D3] bg-[#E7F4EF] px-2.5 py-0.5 text-[11px] font-semibold text-[#1D6A54]">
@@ -181,24 +194,59 @@ export function JourneyWorkspaceClient({ journeyId }: { journeyId: string }) {
                     <p className="mt-3 font-mono text-[12px] text-[#524D45]">
                       Early {p.incomeRangeInr.earlyMonths} · Steady {p.incomeRangeInr.established}
                     </p>
-                    <button
-                      type="button"
-                      disabled={Boolean(committingId)}
-                      onClick={() => void commitOnePath(p.id)}
-                      className="mt-5 inline-flex h-9.5 items-center justify-center gap-2 rounded-full bg-[#181614] px-5 text-[13px] font-semibold text-[#FAF8F4] hover:bg-[#2E2B27] disabled:opacity-60 cursor-pointer"
-                    >
-                      {busy ? (
-                        <>
-                          <Loader2 className="h-3.5 w-3.5 animate-spin text-[#E5B24C]" />
-                          Building roadmap...
-                        </>
-                      ) : (
-                        <>
-                          Commit to this path
-                          <ArrowUpRight className="h-3.5 w-3.5 text-[#E5B24C]" />
-                        </>
-                      )}
-                    </button>
+                    {isExpanded && (
+                      <div className="mt-3 space-y-2 border-t border-[#ECE6DA] pt-3 text-[12.5px]">
+                        {p.dayInLife && (
+                          <p className="text-[#4B463F]">
+                            <strong className="text-[#181614]">Typical day:</strong> {p.dayInLife}
+                          </p>
+                        )}
+                        {p.aiResilience && (
+                          <p className="text-[#4B463F]">
+                            <strong className="text-[#1D6A54]">Why it stays relevant:</strong>{' '}
+                            {p.aiResilience}
+                          </p>
+                        )}
+                        {p.biggestTrap && (
+                          <p className="text-[#4B463F]">
+                            <strong className="text-[#8A5A0A]">Watch out for:</strong> {p.biggestTrap}
+                          </p>
+                        )}
+                      </div>
+                    )}
+                    <div className="mt-auto flex items-center gap-2 border-t border-[#EFEAE0] pt-4">
+                      <button
+                        type="button"
+                        onClick={() => toggleExpandedPath(p.id)}
+                        aria-expanded={isExpanded}
+                        className="inline-flex h-10 shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-[#CFC5B3] bg-[#F1EDE4] px-3.5 text-[12.5px] font-semibold text-[#181614] hover:bg-[#E5DFD2] sm:h-9.5 cursor-pointer"
+                      >
+                        {isExpanded ? 'Less' : 'Details'}
+                        {isExpanded ? (
+                          <ChevronUp className="h-3.5 w-3.5 text-[#524D45]" />
+                        ) : (
+                          <ChevronDown className="h-3.5 w-3.5 text-[#524D45]" />
+                        )}
+                      </button>
+                      <button
+                        type="button"
+                        disabled={Boolean(committingId)}
+                        onClick={() => void commitOnePath(p.id)}
+                        className="inline-flex h-10 min-w-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#181614] px-4 text-[13px] font-semibold text-[#FAF8F4] hover:bg-[#2E2B27] disabled:opacity-60 sm:h-9.5 cursor-pointer"
+                      >
+                        {busy ? (
+                          <>
+                            <Loader2 className="h-3.5 w-3.5 animate-spin text-[#E5B24C]" />
+                            Building roadmap...
+                          </>
+                        ) : (
+                          <>
+                            <span className="truncate">Commit to this path</span>
+                            <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#E5B24C]" />
+                          </>
+                        )}
+                      </button>
+                    </div>
                   </EditorialCard>
                 );
               })}
@@ -207,8 +255,8 @@ export function JourneyWorkspaceClient({ journeyId }: { journeyId: string }) {
         ) : (
           /* LOCKED DEDICATED ROADMAP WITH CLEAN 2-TAB SWITCHER */
           <div className="space-y-7">
-            <header className="editorial-card rounded-3xl p-6 sm:p-8">
-              <div className="flex flex-wrap items-center justify-between gap-3">
+            <header className="editorial-card rounded-3xl p-5 sm:p-8">
+              <div className="flex flex-wrap items-center justify-between gap-2.5">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BBE0D3] bg-[#E7F4EF] px-3 py-1 text-[12px] font-semibold text-[#1D6A54]">
                   <Lock className="h-3 w-3" />
                   Committed path
@@ -219,7 +267,7 @@ export function JourneyWorkspaceClient({ journeyId }: { journeyId: string }) {
                 </span>
               </div>
 
-              <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-[#181614] sm:text-[2.3rem]">
+              <h1 className="mt-4 font-display text-[1.7rem] font-extrabold leading-[1.15] tracking-tight text-[#181614] sm:text-[2.3rem]">
                 {roadmap.pathTitle}
               </h1>
               <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-[#4B463F]">
@@ -271,13 +319,13 @@ export function JourneyWorkspaceClient({ journeyId }: { journeyId: string }) {
                 )}
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
                 {roadmap.modules[0] && (
                   <Link
                     href={`/journey/${journey.id}/lesson/${
                       (roadmap.modules.find((m) => !doneSet.has(m.skillSlug)) ?? roadmap.modules[0]).skillSlug
                     }`}
-                    className="inline-flex h-10 items-center gap-2 rounded-full bg-[#181614] px-5 text-[13.5px] font-semibold text-[#FAF8F4] hover:bg-[#2E2B27]"
+                    className="inline-flex h-10.5 w-full items-center justify-center gap-2 rounded-full bg-[#181614] px-5 text-[13.5px] font-semibold text-[#FAF8F4] hover:bg-[#2E2B27] sm:h-10 sm:w-auto"
                   >
                     {completedCount > 0 ? 'Continue next lesson' : 'Start Lesson 1'}
                     <ArrowRight className="h-4 w-4 text-[#E5B24C]" />
@@ -285,12 +333,12 @@ export function JourneyWorkspaceClient({ journeyId }: { journeyId: string }) {
                 )}
 
                 {/* Clean 2-tab switcher so archived options never clutter the sidebar or main list */}
-                <div className="inline-flex rounded-full border border-[#DDD5C5] bg-[#F8F6F1] p-1 text-[12.5px]">
+                <div className="grid w-full grid-cols-2 rounded-full border border-[#DDD5C5] bg-[#F8F6F1] p-1 text-[12.5px] sm:inline-flex sm:w-auto">
                   <button
                     type="button"
                     onClick={() => setActiveTab('roadmap')}
                     className={cn(
-                      'rounded-full px-3.5 py-1 font-semibold transition-colors cursor-pointer',
+                      'rounded-full px-3 py-1.5 font-semibold transition-colors whitespace-nowrap sm:px-3.5 sm:py-1 cursor-pointer',
                       activeTab === 'roadmap'
                         ? 'bg-[#181614] text-[#FAF8F4]'
                         : 'text-[#524D45] hover:text-[#181614]'
@@ -302,7 +350,7 @@ export function JourneyWorkspaceClient({ journeyId }: { journeyId: string }) {
                     type="button"
                     onClick={() => setActiveTab('history')}
                     className={cn(
-                      'rounded-full px-3.5 py-1 font-semibold transition-colors cursor-pointer',
+                      'rounded-full px-3 py-1.5 font-semibold transition-colors whitespace-nowrap sm:px-3.5 sm:py-1 cursor-pointer',
                       activeTab === 'history'
                         ? 'bg-[#181614] text-[#FAF8F4]'
                         : 'text-[#524D45] hover:text-[#181614]'
@@ -411,7 +459,7 @@ export function JourneyWorkspaceClient({ journeyId }: { journeyId: string }) {
                                 </div>
                               </div>
 
-                              <span className="inline-flex shrink-0 items-center gap-1 self-end text-[13px] font-semibold text-[#181614] group-hover:text-[#8A5A0A] sm:self-center">
+                              <span className="inline-flex shrink-0 items-center justify-end gap-1 border-t border-[#EFEAE0] pt-3 text-[13px] font-semibold text-[#181614] group-hover:text-[#8A5A0A] sm:self-center sm:border-0 sm:pt-0">
                                 {done ? 'Review' : 'Open lesson'}
                                 <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                               </span>

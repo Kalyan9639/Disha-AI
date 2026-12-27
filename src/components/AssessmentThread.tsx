@@ -142,7 +142,7 @@ export function AssessmentThread({
   return (
     <section className="editorial-card overflow-hidden rounded-2xl">
       {/* Main Post Header */}
-      <div className="border-b border-[#ECE6DA] p-5 sm:p-6">
+      <div className="border-b border-[#ECE6DA] p-4 sm:p-6">
         <div className="flex items-start gap-3">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#181614] text-[#FAF8F4]">
             {assessment ? <Sparkles className="h-4.5 w-4.5 text-[#E5B24C]" /> : <MessageCircle className="h-4.5 w-4.5 text-[#E5B24C]" />}
@@ -374,7 +374,7 @@ export function AssessmentThread({
                 type="button"
                 onClick={() => setInputMode((m) => (m === 'code' ? 'text' : 'code'))}
                 className={cn(
-                  'ml-auto inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-medium cursor-pointer',
+                  'inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-medium sm:ml-auto cursor-pointer',
                   inputMode === 'code'
                     ? 'border-[#1E4D3B] bg-[#E6F1EB] text-[#1E4D3B]'
                     : 'border-[#D8D0C0] text-[#524D45]'
@@ -402,7 +402,7 @@ export function AssessmentThread({
           )}
         />
 
-        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div className="mt-2.5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <VoiceRecorderButton
             languageKey={langStyle}
             size="sm"
@@ -419,7 +419,7 @@ export function AssessmentThread({
             type="button"
             disabled={submitting || composerText.trim().length < 2}
             onClick={() => void handlePost()}
-            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#181614] px-5 text-[13px] font-semibold text-[#FAF8F4] hover:bg-[#2E2B27] disabled:opacity-50 cursor-pointer"
+            className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full bg-[#181614] px-5 text-[13px] font-semibold text-[#FAF8F4] hover:bg-[#2E2B27] disabled:opacity-50 sm:h-9 sm:w-auto cursor-pointer"
           >
             {submitting ? (
               <>

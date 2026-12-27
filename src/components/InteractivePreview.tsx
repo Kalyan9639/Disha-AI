@@ -7,10 +7,10 @@ import { cn } from '@/lib/utils';
 
 type TabKey = 'paths' | 'roadmap' | 'thread';
 
-const TABS: Array<{ key: TabKey; label: string }> = [
-  { key: 'paths', label: '01 · Pick 1 path' },
-  { key: 'roadmap', label: '02 · Practical roadmap' },
-  { key: 'thread', label: '03 · Audio & practice' },
+const TABS: Array<{ key: TabKey; label: string; shortLabel: string }> = [
+  { key: 'paths', label: '01 · Pick 1 path', shortLabel: '01 Path' },
+  { key: 'roadmap', label: '02 · Practical roadmap', shortLabel: '02 Roadmap' },
+  { key: 'thread', label: '03 · Audio & practice', shortLabel: '03 Audio' },
 ];
 
 const CYCLE_MS = 5500;
@@ -41,8 +41,8 @@ export function InteractivePreview() {
   return (
     <div className="editorial-card overflow-hidden rounded-[1.4rem]">
       {/* Animated Tab Header with sliding layoutId pill + active timer progress line */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5DFD2] bg-[#F1EDE4]/70 px-4 py-3 sm:px-6">
-        <div className="flex flex-wrap items-center gap-1.5">
+      <div className="flex items-center justify-between gap-2 border-b border-[#E5DFD2] bg-[#F1EDE4]/70 px-3 py-2.5 sm:px-6 sm:py-3">
+        <div className="no-scrollbar flex min-w-0 flex-1 items-center gap-1 overflow-x-auto sm:gap-1.5">
           {TABS.map((t, idx) => {
             const active = idx === tabIndex;
             return (
@@ -51,7 +51,7 @@ export function InteractivePreview() {
                 type="button"
                 onClick={() => selectTab(idx)}
                 className={cn(
-                  'relative overflow-hidden rounded-full px-4 py-1.5 text-[12.5px] font-semibold transition-colors cursor-pointer',
+                  'relative shrink-0 overflow-hidden whitespace-nowrap rounded-full px-3 py-1.5 text-[12px] font-semibold transition-colors sm:px-4 sm:text-[12.5px] cursor-pointer',
                   active ? 'text-[#FAF8F4]' : 'text-[#524D45] hover:bg-white/70 hover:text-[#181614]'
                 )}
               >
@@ -62,7 +62,8 @@ export function InteractivePreview() {
                     className="absolute inset-0 rounded-full bg-[#181614]"
                   />
                 )}
-                <span className="relative z-10">{t.label}</span>
+                <span className="relative z-10 sm:hidden">{t.shortLabel}</span>
+                <span className="relative z-10 hidden sm:inline">{t.label}</span>
                 {active && isAutoPlaying && (
                   <motion.span
                     key={`progress-${tabIndex}`}
@@ -82,24 +83,24 @@ export function InteractivePreview() {
           type="button"
           onClick={() => setPaused((p) => !p)}
           aria-label={paused ? 'Resume auto preview' : 'Pause auto preview'}
-          className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[#DDD5C5] bg-white px-3 text-[11.5px] font-medium text-[#524D45] hover:text-[#181614] cursor-pointer"
+          className="inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#DDD5C5] bg-white px-2.5 text-[11px] font-medium text-[#524D45] hover:text-[#181614] sm:px-3 sm:text-[11.5px] cursor-pointer"
         >
           {paused ? (
             <>
               <Play className="h-3 w-3 fill-current" />
-              Resume
+              <span className="hidden sm:inline">Resume</span>
             </>
           ) : (
             <>
               <Pause className="h-3 w-3" />
-              Auto
+              <span className="hidden sm:inline">Auto</span>
             </>
           )}
         </button>
       </div>
 
       {/* Animated Slide Panels */}
-      <div className="relative overflow-hidden p-5 sm:p-7 min-h-[295px]">
+      <div className="relative min-h-[270px] overflow-hidden p-4 sm:min-h-[295px] sm:p-7">
         <AnimatePresence mode="wait" custom={direction}>
           {tab === 'paths' && (
             <motion.div

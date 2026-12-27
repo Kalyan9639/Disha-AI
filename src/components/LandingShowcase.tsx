@@ -1,6 +1,7 @@
 'use client';
 
 import { Ban, CheckCircle2, Headphones, MessageSquareText } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { EditorialCard } from './ui/motion-primitives';
 
@@ -55,9 +56,9 @@ export function BentoShowcase() {
   const currentLang = LANG_DEMOS[langIdx];
 
   return (
-    <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
+    <div className="grid grid-cols-1 gap-3.5 sm:gap-4 md:grid-cols-12">
       {/* Tile 1: Outdated-gig filter */}
-      <EditorialCard className="p-6 md:col-span-7">
+      <EditorialCard className="p-5 sm:p-6 md:col-span-7">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-[#EAD4A2] bg-[#FDF4DF] px-2.5 py-1 text-[11px] font-semibold text-[#8A5A0A]">
           <Ban className="h-3 w-3" />
           2026 relevance filter
@@ -85,7 +86,7 @@ export function BentoShowcase() {
       </EditorialCard>
 
       {/* Tile 2: Authentic Audio Studio */}
-      <EditorialCard className="p-6 md:col-span-5">
+      <EditorialCard className="p-5 sm:p-6 md:col-span-5">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E6F1EB] px-2.5 py-1 text-[11px] font-semibold text-[#1E4D3B]">
           <Headphones className="h-3 w-3" />
           5, 10, or 15 min episodes
@@ -114,25 +115,35 @@ export function BentoShowcase() {
       </EditorialCard>
 
       {/* Tile 3: Language Switcher */}
-      <EditorialCard className="p-6 md:col-span-5">
+      <EditorialCard className="p-5 sm:p-6 md:col-span-5">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FDF4DE] px-2.5 py-1 text-[11px] font-semibold text-[#7D520A]">
           13 language styles
         </span>
         <h3 className="mt-3.5 font-display text-[19px] font-bold tracking-tight text-[#181614]">
           Learn in the language you actually think in
         </h3>
-        <div className="mt-4 rounded-xl border border-[#E4DDD0] bg-[#F7F4ED] p-4 min-h-[96px]">
-          <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#1E4D3B]">
-            {currentLang.label}
-          </span>
-          <p className="mt-1.5 text-[14px] leading-relaxed text-[#181614]">
-            &ldquo;{currentLang.line}&rdquo;
-          </p>
+        <div className="mt-4 min-h-[104px] overflow-hidden rounded-xl border border-[#E4DDD0] bg-[#F7F4ED] p-4">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={currentLang.label}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#1E4D3B]">
+                {currentLang.label}
+              </span>
+              <p className="mt-1.5 text-[14px] leading-relaxed text-[#181614]">
+                &ldquo;{currentLang.line}&rdquo;
+              </p>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </EditorialCard>
 
       {/* Tile 4: Practical Thread Assessment */}
-      <EditorialCard className="p-6 md:col-span-7">
+      <EditorialCard className="p-5 sm:p-6 md:col-span-7">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EFEAE0] px-2.5 py-1 text-[11px] font-semibold text-[#4B463F]">
           <MessageSquareText className="h-3 w-3" />
           Honest milestone threads

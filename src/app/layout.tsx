@@ -2,6 +2,7 @@ import { ClerkProvider } from '@clerk/nextjs';
 import type { Metadata, Viewport } from 'next';
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
 import { Suspense } from 'react';
+import { AudioPlayerProvider } from '@/components/AudioPlayerContext';
 import { TopNav } from '@/components/TopNav';
 import { isClerkConfigured } from '@/lib/auth';
 import './globals.css';
@@ -36,6 +37,7 @@ const siteDescription =
 
 export const viewport: Viewport = {
   themeColor: '#163B2D',
+  viewportFit: 'cover',
 };
 
 export const metadata: Metadata = {
@@ -69,12 +71,12 @@ export default function RootLayout({
   const clerkEnabled = isClerkConfigured();
 
   const inner = (
-    <>
+    <AudioPlayerProvider>
       <Suspense fallback={null}>
         <TopNav clerkConfigured={clerkEnabled} />
       </Suspense>
       <main className="min-h-screen">{children}</main>
-    </>
+    </AudioPlayerProvider>
   );
 
   return (

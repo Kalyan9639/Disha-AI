@@ -148,8 +148,8 @@ export function VoiceRecorderButton({
       disabled={disabled || status === 'transcribing'}
       onClick={status === 'recording' ? stopRecording : startRecording}
       className={cn(
-        'inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border font-medium transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed',
-        isSmall ? 'h-8 px-3 text-xs' : 'h-9.5 px-4 text-[13px]',
+        'inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border font-medium transition-all whitespace-nowrap cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed',
+        isSmall ? 'h-9 px-3 text-xs sm:h-8' : 'h-10 px-4 text-[13px] sm:h-9.5',
         status === 'recording'
           ? 'border-[#C95632] bg-[#FBEDE7] text-[#B34320]'
           : 'border-[#D8D0C0] bg-[#FFFFFF] text-[#181614] hover:border-[#1E4D3B]/50 hover:bg-[#EFEAE0]'

@@ -10,8 +10,9 @@ import {
   Trash2,
 } from 'lucide-react';
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AppShell } from './AppShell';
+import { useAudioPlayer } from './AudioPlayerContext';
 import { EditorialCard } from './ui/motion-primitives';
 import type { NotePodcastRecord } from '@/lib/db/types';
 import { getLanguageConfig } from '@/lib/languages';
@@ -27,11 +28,10 @@ interface LibraryItem {
 }
 
 export function AudioLibraryClient() {
+  const player = useAudioPlayer();
   const [items, setItems] = useState<LibraryItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [langFilter, setLangFilter] = useState<string>('all');
-  const [playingId, setPlayingId] = useState<string | null>(null);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -55,22 +55,21 @@ export function AudioLibraryClient() {
       : items.filter((i) => i.podcast.langStyle === langFilter);
 
   function toggleEpisode(item: LibraryItem) {
-    const el = audioRef.current;
-    if (!el) return;
-    if (playingId === item.podcast.id) {
-      el.pause();
-      setPlayingId(null);
-      return;
-    }
-    el.src = item.podcast.audioUrl;
-    void el.play();
-    setPlayingId(item.podcast.id);
+    const langCfg = getLanguageConfig(item.podcast.langStyle);
+    player.playTrack({
+      id: item.podcast.id,
+      audioUrl: item.podcast.audioUrl,
+      title: item.noteHeadline,
+      subtitle: `${langCfg.nativeLabel} · ${item.pathTitle}`,
+      lessonHref: `/journey/${item.journeyId}/lesson/${item.skillSlug}`,
+      downloadName: `selfbuilt-${langCfg.key}.${item.podcast.codec || 'mp3'}`,
+      durationSeconds: item.podcast.durationSeconds,
+    });
   }
 
   async function handleDelete(podcastId: string) {
-    if (playingId === podcastId) {
-      audioRef.current?.pause();
-      setPlayingId(null);
+    if (player.track?.id === podcastId) {
+      player.closePlayer();
     }
     const res = await fetch(`/api/library?id=${encodeURIComponent(podcastId)}`, {
       method: 'DELETE',
@@ -82,33 +81,28 @@ export function AudioLibraryClient() {
 
   return (
     <AppShell>
-      <audio
-        ref={audioRef}
-        onEnded={() => setPlayingId(null)}
-        onPause={() => setPlayingId(null)}
-      />
 
-      <div className="mx-auto max-w-5xl px-4 py-10 sm:px-8 sm:py-12">
-        <div className="flex flex-col gap-4 border-b border-[#E5DFD2] pb-7 sm:flex-row sm:items-end sm:justify-between">
+      <div className="mx-auto max-w-5xl px-4 py-7 sm:px-8 sm:py-12">
+        <div className="flex flex-col gap-4 border-b border-[#E5DFD2] pb-6 sm:flex-row sm:items-end sm:justify-between sm:pb-7">
           <div>
             <span className="inline-flex items-center rounded-full border border-[#EAD4A2] bg-[#FDF4DF] px-2.5 py-0.5 text-[11.5px] font-semibold text-[#8A5A0A]">
               Audio library
             </span>
-            <h1 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#181614]">
+            <h1 className="mt-2 font-display text-[1.75rem] font-extrabold tracking-tight text-[#181614] sm:text-3xl">
               Your saved episodes
             </h1>
-            <p className="mt-1.5 text-[14.5px] text-[#524D45]">
+            <p className="mt-1.5 text-[14px] text-[#524D45] sm:text-[14.5px]">
               Every audio episode you generate across lessons and languages stays here for instant replay.
             </p>
           </div>
 
           {uniqueLangs.length > 1 && (
-            <div className="flex flex-wrap gap-1.5">
+            <div className="no-scrollbar -mx-4 flex items-center gap-1.5 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0">
               <button
                 type="button"
                 onClick={() => setLangFilter('all')}
                 className={cn(
-                  'rounded-full border px-3 py-1 text-[12px] font-semibold cursor-pointer',
+                  'shrink-0 whitespace-nowrap rounded-full border px-3 py-1.5 text-[12px] font-semibold sm:py-1 cursor-pointer',
                   langFilter === 'all'
                     ? 'border-[#181614] bg-[#181614] text-[#FAF8F4]'
                     : 'border-[#DDD5C5] bg-white text-[#524D45]'
@@ -124,7 +118,7 @@ export function AudioLibraryClient() {
                     type="button"
                     onClick={() => setLangFilter(code)}
                     className={cn(
-                      'rounded-full border px-3 py-1 text-[12px] font-semibold cursor-pointer',
+                      'shrink-0 whitespace-nowrap rounded-full border px-3 py-1.5 text-[12px] font-semibold sm:py-1 cursor-pointer',
                       langFilter === code
                         ? 'border-[#181614] bg-[#181614] text-[#FAF8F4]'
                         : 'border-[#DDD5C5] bg-white text-[#524D45]'
@@ -163,11 +157,11 @@ export function AudioLibraryClient() {
           <div className="mt-8 space-y-3">
             {filtered.map((item) => {
               const langCfg = getLanguageConfig(item.podcast.langStyle);
-              const isPlaying = playingId === item.podcast.id;
+              const isPlaying = player.track?.id === item.podcast.id && player.playing;
               return (
                 <EditorialCard
                   key={item.podcast.id}
-                  className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between"
+                  className="flex flex-col gap-3.5 p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:p-5"
                 >
                   <div className="flex items-start gap-3.5 min-w-0">
                     <button
@@ -203,10 +197,10 @@ export function AudioLibraryClient() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 self-end sm:self-center shrink-0">
+                  <div className="flex w-full items-center gap-2 border-t border-[#EFEAE0] pt-3 sm:w-auto sm:shrink-0 sm:self-center sm:border-0 sm:pt-0">
                     <Link
                       href={`/journey/${item.journeyId}/lesson/${item.skillSlug}`}
-                      className="inline-flex h-8.5 items-center gap-1 rounded-full border border-[#DDD5C5] bg-[#F8F6F1] px-3.5 text-[12px] font-semibold text-[#181614] hover:bg-[#EFEAE0]"
+                      className="inline-flex h-9 flex-1 items-center justify-center gap-1 rounded-full border border-[#DDD5C5] bg-[#F8F6F1] px-3.5 text-[12px] font-semibold text-[#181614] hover:bg-[#EFEAE0] sm:h-8.5 sm:flex-initial"
                     >
                       Open lesson
                       <ArrowRight className="h-3 w-3" />
@@ -215,7 +209,7 @@ export function AudioLibraryClient() {
                       href={item.podcast.audioUrl}
                       download={`selfbuilt-${langCfg.key}.${item.podcast.codec || 'mp3'}`}
                       aria-label="Download episode"
-                      className="flex h-8.5 w-8.5 items-center justify-center rounded-full border border-[#DDD5C5] bg-white text-[#524D45] hover:bg-[#F1EDE4]"
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#DDD5C5] bg-white text-[#524D45] hover:bg-[#F1EDE4] sm:h-8.5 sm:w-8.5"
                     >
                       <Download className="h-3.5 w-3.5" />
                     </a>
@@ -223,7 +217,7 @@ export function AudioLibraryClient() {
                       type="button"
                       onClick={() => void handleDelete(item.podcast.id)}
                       aria-label="Delete episode"
-                      className="flex h-8.5 w-8.5 items-center justify-center rounded-full border border-[#DDD5C5] bg-white text-[#787166] hover:border-[#EABAB5] hover:bg-[#FCECEB] hover:text-[#9A2D23] cursor-pointer"
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#DDD5C5] bg-white text-[#787166] hover:border-[#EABAB5] hover:bg-[#FCECEB] hover:text-[#9A2D23] sm:h-8.5 sm:w-8.5 cursor-pointer"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>

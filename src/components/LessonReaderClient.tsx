@@ -201,45 +201,45 @@ export function LessonReaderClient({
         ) : (
           <div className="space-y-6">
             {/* Clean Contextual Header Bar (keeps global sidebar calm!) */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5DFD2] pb-4">
-              <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-col gap-2.5 border-b border-[#E5DFD2] pb-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3">
+              <div className="flex items-center justify-between gap-3 sm:contents">
                 <Link
                   href={`/journey/${journey.id}`}
-                  className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#524D45] hover:text-[#181614]"
+                  className="inline-flex h-9 shrink-0 items-center gap-1.5 text-[13px] font-medium text-[#524D45] hover:text-[#181614] sm:order-1"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
                   Roadmap
                 </Link>
 
-                {/* Compact Lesson Jump Switcher */}
-                <div className="relative inline-flex items-center rounded-full border border-[#DDD5C5] bg-white px-3 h-8 text-[12px]">
-                  <select
-                    aria-label="Jump to lesson"
-                    value={skillSlug}
-                    onChange={(e) =>
-                      router.push(`/journey/${journey.id}/lesson/${e.target.value}`)
-                    }
-                    style={{ WebkitAppearance: 'none', MozAppearance: 'none', appearance: 'none' }}
-                    className="max-w-[210px] truncate bg-transparent pr-5 font-semibold text-[#181614] outline-none cursor-pointer"
-                  >
-                    {roadmap.modules.map((m) => (
-                      <option key={m.skillSlug} value={m.skillSlug}>
-                        {String(m.order).padStart(2, '0')}. {m.title}
-                      </option>
-                    ))}
-                  </select>
-                  <ChevronDown className="pointer-events-none absolute right-2.5 h-3.5 w-3.5 text-[#787166]" />
+                <div className="flex min-w-0 items-center gap-2 sm:order-3">
+                  <span className="hidden text-[12px] text-[#787166] sm:inline">Note language:</span>
+                  <LanguageSelector
+                    value={readingLang}
+                    onChange={(l) => void handleReadingLangChange(l)}
+                    loading={translating}
+                    compact
+                  />
                 </div>
               </div>
 
-              <div className="flex items-center gap-2">
-                <span className="hidden text-[12px] text-[#787166] sm:inline">Note language:</span>
-                <LanguageSelector
-                  value={readingLang}
-                  onChange={(l) => void handleReadingLangChange(l)}
-                  loading={translating}
-                  compact
-                />
+              {/* Compact Lesson Jump Switcher */}
+              <div className="relative inline-flex h-9 w-full items-center rounded-full border border-[#DDD5C5] bg-white px-3 text-[12px] sm:order-2 sm:mr-auto sm:h-8 sm:w-auto">
+                <select
+                  aria-label="Jump to lesson"
+                  value={skillSlug}
+                  onChange={(e) =>
+                    router.push(`/journey/${journey.id}/lesson/${e.target.value}`)
+                  }
+                  style={{ WebkitAppearance: 'none', MozAppearance: 'none', appearance: 'none' }}
+                  className="w-full min-w-0 truncate bg-transparent pr-5 font-semibold text-[#181614] outline-none sm:max-w-[230px] cursor-pointer"
+                >
+                  {roadmap.modules.map((m) => (
+                    <option key={m.skillSlug} value={m.skillSlug}>
+                      {String(m.order).padStart(2, '0')}. {m.title}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-2.5 h-3.5 w-3.5 text-[#787166]" />
               </div>
             </div>
 
@@ -254,6 +254,8 @@ export function LessonReaderClient({
               noteId={activeNote.id}
               defaultLangStyle={readingLang}
               existingPodcasts={podcasts}
+              lessonTitle={displayedNote.headline}
+              lessonHref={`/journey/${journey.id}/lesson/${skillSlug}`}
               onPodcastCreated={(podcast) =>
                 setPodcasts((prev) => [
                   podcast,
@@ -269,7 +271,7 @@ export function LessonReaderClient({
             />
 
             {/* Hands-On Manual Guide */}
-            <article className="editorial-card rounded-3xl p-6 sm:p-9">
+            <article className="editorial-card rounded-3xl p-5 sm:p-9">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ECE6DA] pb-4">
                 <div className="flex flex-wrap items-center gap-2 text-[12px] font-semibold">
                   <span className="font-mono text-[#787166]">
@@ -474,30 +476,30 @@ export function LessonReaderClient({
             />
 
             {/* Prev / Next Navigation */}
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <div className="flex flex-col-reverse gap-2.5 pt-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
               {prevMod ? (
                 <Link
                   href={`/journey/${journey.id}/lesson/${prevMod.skillSlug}`}
-                  className="inline-flex h-10 items-center gap-2 rounded-full border border-[#D8D0C0] bg-white px-5 text-[13px] font-semibold text-[#181614] hover:bg-[#F1EDE4]"
+                  className="inline-flex h-10.5 min-w-0 items-center justify-center gap-2 rounded-full border border-[#D8D0C0] bg-white px-5 text-[13px] font-semibold text-[#181614] hover:bg-[#F1EDE4] sm:h-10 sm:max-w-[48%]"
                 >
-                  <ArrowLeft className="h-3.5 w-3.5" />
-                  {prevMod.title}
+                  <ArrowLeft className="h-3.5 w-3.5 shrink-0" />
+                  <span className="truncate">{prevMod.title}</span>
                 </Link>
               ) : (
-                <span />
+                <span className="hidden sm:block" />
               )}
               {nextMod ? (
                 <Link
                   href={`/journey/${journey.id}/lesson/${nextMod.skillSlug}`}
-                  className="inline-flex h-10 items-center gap-2 rounded-full bg-[#181614] px-5 text-[13px] font-semibold text-[#FAF8F4] hover:bg-[#2E2B27]"
+                  className="inline-flex h-10.5 min-w-0 items-center justify-center gap-2 rounded-full bg-[#181614] px-5 text-[13px] font-semibold text-[#FAF8F4] hover:bg-[#2E2B27] sm:h-10 sm:max-w-[48%]"
                 >
-                  Next: {nextMod.title}
-                  <ArrowRight className="h-3.5 w-3.5 text-[#E5B24C]" />
+                  <span className="truncate">Next: {nextMod.title}</span>
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#E5B24C]" />
                 </Link>
               ) : (
                 <Link
                   href={`/journey/${journey.id}`}
-                  className="inline-flex h-10 items-center gap-2 rounded-full bg-[#181614] px-5 text-[13px] font-semibold text-[#FAF8F4] hover:bg-[#2E2B27]"
+                  className="inline-flex h-10.5 items-center justify-center gap-2 rounded-full bg-[#181614] px-5 text-[13px] font-semibold text-[#FAF8F4] hover:bg-[#2E2B27] sm:h-10"
                 >
                   Finish roadmap
                   <CheckCircle2 className="h-3.5 w-3.5 text-[#E5B24C]" />

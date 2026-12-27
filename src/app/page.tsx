@@ -61,33 +61,35 @@ export default async function HomePage() {
       <ModernLanesMarquee />
 
       {/* BAND 3: Four-Step Journey */}
-      <section id="how-it-works" className="border-b border-[#E4DDD0] bg-[#FFFFFF] py-20">
+      <section id="how-it-works" className="border-b border-[#E4DDD0] bg-[#FFFFFF] py-14 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="max-w-2xl">
-            <h2 className="font-display text-2xl font-bold tracking-tight text-[#181614] sm:text-[2.15rem] sm:leading-[1.16]">
+            <h2 className="font-display text-[1.6rem] font-bold leading-[1.18] tracking-tight text-[#181614] sm:text-[2.15rem] sm:leading-[1.16]">
               From vague frustration to one focused skill roadmap
             </h2>
-            <p className="mt-2.5 text-[15px] leading-relaxed text-[#524D45]">
+            <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#524D45] sm:text-[15px]">
               Designed to help you build self-reliance manually — useful whether you work independently or stand out in high-trust roles.
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-7 grid grid-cols-1 gap-3 sm:mt-10 sm:gap-4 md:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((step, i) => (
               <AnimatedContent
                 key={step.num}
                 delay={i * 0.05}
-                className="rounded-2xl border border-[#E4DDD0] bg-[#F7F4ED] p-6 transition-colors hover:bg-[#EFEAE0]/70"
+                className="flex items-start gap-3.5 rounded-2xl border border-[#E4DDD0] bg-[#F7F4ED] p-4 transition-colors hover:bg-[#EFEAE0]/70 sm:block sm:p-6"
               >
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#181614] font-mono text-[11px] font-semibold text-[#E5B24C]">
+                <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#181614] font-mono text-[11px] font-semibold text-[#E5B24C]">
                   {step.num}
                 </span>
-                <h3 className="mt-5 font-display text-[16px] font-bold leading-snug text-[#181614]">
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-[13.5px] leading-relaxed text-[#524D45]">
-                  {step.detail}
-                </p>
+                <div className="min-w-0 sm:mt-5">
+                  <h3 className="font-display text-[15.5px] font-bold leading-snug text-[#181614] sm:text-[16px]">
+                    {step.title}
+                  </h3>
+                  <p className="mt-1 text-[13px] leading-relaxed text-[#524D45] sm:mt-2 sm:text-[13.5px]">
+                    {step.detail}
+                  </p>
+                </div>
               </AnimatedContent>
             ))}
           </div>
@@ -95,10 +97,10 @@ export default async function HomePage() {
       </section>
 
       {/* BAND 4: Bento Feature Highlights */}
-      <section className="border-b border-[#E4DDD0] bg-[#F7F4ED] py-20">
+      <section className="border-b border-[#E4DDD0] bg-[#F7F4ED] py-14 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="mb-10 max-w-2xl">
-            <h2 className="font-display text-2xl font-bold tracking-tight text-[#181614] sm:text-[2.15rem] sm:leading-[1.16]">
+          <div className="mb-7 max-w-2xl sm:mb-10">
+            <h2 className="font-display text-[1.6rem] font-bold leading-[1.18] tracking-tight text-[#181614] sm:text-[2.15rem] sm:leading-[1.16]">
               Built for real practice, not endless course hoarding
             </h2>
           </div>
@@ -107,13 +109,13 @@ export default async function HomePage() {
       </section>
 
       {/* BAND 5: Interactive Preview */}
-      <section id="preview" className="border-b border-[#E4DDD0] bg-[#EFEAE0]/55 py-20">
+      <section id="preview" className="border-b border-[#E4DDD0] bg-[#EFEAE0]/55 py-14 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="mb-10 max-w-2xl">
-            <h2 className="font-display text-2xl font-bold tracking-tight text-[#181614] sm:text-[2.15rem] sm:leading-[1.16]">
+          <div className="mb-7 max-w-2xl sm:mb-10">
+            <h2 className="font-display text-[1.6rem] font-bold leading-[1.18] tracking-tight text-[#181614] sm:text-[2.15rem] sm:leading-[1.16]">
               See the exact workspace before you sign up
             </h2>
-            <p className="mt-2.5 text-[15px] leading-relaxed text-[#524D45]">
+            <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#524D45] sm:text-[15px]">
               Preview how one committed path turns into a hands-on roadmap, natural audio episodes, and honest milestone reviews.
             </p>
           </div>
@@ -122,13 +124,13 @@ export default async function HomePage() {
       </section>
 
       {/* BAND 6: Comparison */}
-      <section id="why" className="border-b border-[#E4DDD0] bg-[#FFFFFF] py-20">
+      <section id="why" className="border-b border-[#E4DDD0] bg-[#FFFFFF] py-14 sm:py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
-          <h2 className="text-center font-display text-2xl font-bold tracking-tight text-[#181614] sm:text-[2.15rem] sm:leading-[1.16]">
+          <h2 className="text-center font-display text-[1.6rem] font-bold leading-[1.18] tracking-tight text-[#181614] sm:text-[2.15rem] sm:leading-[1.16]">
             Why doing the real work beats watching another tutorial
           </h2>
 
-          <div className="mt-10 overflow-hidden rounded-2xl border border-[#E4DDD0] bg-[#F7F4ED]">
+          <div className="mt-8 overflow-hidden rounded-2xl border border-[#E4DDD0] bg-[#F7F4ED] sm:mt-10">
             <div className="hidden grid-cols-[150px_1fr_1fr] border-b border-[#E4DDD0] bg-[#EFEAE0] text-[12px] font-semibold md:grid">
               <div className="px-5 py-3.5 text-[#787166]">What matters</div>
               <div className="border-l border-[#E4DDD0] px-5 py-3.5 text-[#524D45]">
@@ -143,18 +145,28 @@ export default async function HomePage() {
               {COMPARE_ROWS.map((row) => (
                 <div
                   key={row.topic}
-                  className="grid grid-cols-1 md:grid-cols-[150px_1fr_1fr]"
+                  className="grid grid-cols-1 p-4 md:grid-cols-[150px_1fr_1fr] md:p-0"
                 >
-                  <div className="px-5 pb-1 pt-4 text-[12.5px] font-semibold text-[#181614] md:py-5">
+                  <div className="pb-2.5 text-[13px] font-bold text-[#181614] md:px-5 md:py-5 md:text-[12.5px] md:font-semibold">
                     {row.topic}
                   </div>
-                  <div className="flex items-start gap-2.5 px-5 py-2 text-[14px] text-[#524D45] md:border-l md:border-[#E4DDD0] md:py-5">
-                    <Minus className="mt-1 h-3.5 w-3.5 shrink-0 text-[#9B9284]" />
-                    <span>{row.old}</span>
+                  <div className="flex flex-col gap-1 rounded-xl bg-white/70 px-3.5 py-2.5 text-[13.5px] text-[#524D45] md:flex-row md:items-start md:gap-2.5 md:rounded-none md:border-l md:border-[#E4DDD0] md:bg-transparent md:px-5 md:py-5 md:text-[14px]">
+                    <span className="text-[10.5px] font-semibold uppercase tracking-wider text-[#8C8375] md:hidden">
+                      Typical course apps
+                    </span>
+                    <div className="flex items-start gap-2">
+                      <Minus className="mt-1 h-3.5 w-3.5 shrink-0 text-[#9B9284]" />
+                      <span>{row.old}</span>
+                    </div>
                   </div>
-                  <div className="flex items-start gap-2.5 px-5 pb-4 pt-1 text-[14px] font-medium text-[#181614] md:border-l md:border-[#E4DDD0] md:py-5">
-                    <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-[#1E4D3B]" />
-                    <span>{row.ours}</span>
+                  <div className="mt-2 flex flex-col gap-1 rounded-xl border border-[#CBE0D4] bg-[#E6F1EB]/75 px-3.5 py-2.5 text-[13.5px] font-medium text-[#181614] md:mt-0 md:flex-row md:items-start md:gap-2.5 md:rounded-none md:border-0 md:border-l md:border-[#E4DDD0] md:bg-transparent md:px-5 md:py-5 md:text-[14px]">
+                    <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#1E4D3B] md:hidden">
+                      SelfBuilt
+                    </span>
+                    <div className="flex items-start gap-2">
+                      <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-[#1E4D3B]" />
+                      <span>{row.ours}</span>
+                    </div>
                   </div>
                 </div>
               ))}
@@ -164,12 +176,12 @@ export default async function HomePage() {
       </section>
 
       {/* BAND 7: Clean CTA Bridge */}
-      <section className="paper-hero-bg py-20">
+      <section className="paper-hero-bg py-14 sm:py-20">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
-          <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#181614] sm:text-4xl">
+          <h2 className="font-display text-[1.85rem] font-extrabold leading-[1.12] tracking-tight text-[#181614] sm:text-4xl">
             Stop waiting to feel ready. Pick one craft and start.
           </h2>
-          <p className="mx-auto mt-3.5 max-w-xl text-[15.5px] leading-relaxed text-[#524D45]">
+          <p className="mx-auto mt-3.5 max-w-xl text-[14.5px] leading-relaxed text-[#524D45] sm:text-[15.5px]">
             Explore freely without an account. Sign in only when you want to lock your path and save your roadmap, audio scripts, and notes.
           </p>
           <BottomGoalBridge />

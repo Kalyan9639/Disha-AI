@@ -4,6 +4,8 @@ import {
   AlertCircle,
   ArrowRight,
   ArrowUpRight,
+  ChevronDown,
+  ChevronUp,
   ExternalLink,
   Loader2,
   Wallet,
@@ -51,8 +53,17 @@ export function GoalHomeClient() {
     sources: PathSource[];
   } | null>(null);
   const [filter, setFilter] = useState<FilterMode>('all');
-  const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set());
   const [startingPathId, setStartingPathId] = useState<string | null>(null);
+
+  function toggleExpanded(id: string) {
+    setExpandedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
 
   const resultsRef = useRef<HTMLDivElement | null>(null);
 
@@ -106,7 +117,7 @@ export function GoalHomeClient() {
         sources: data.sources ?? [],
       });
       setFilter('all');
-      setExpandedId(data.paths[0]?.id ?? null);
+      setExpandedIds(data.paths[0]?.id ? new Set([data.paths[0].id]) : new Set());
 
       saveGuestPreview({
         goalText: finalGoal,
@@ -141,25 +152,25 @@ export function GoalHomeClient() {
   return (
     <div className="w-full">
       {/* BALANCED EDITORIAL HERO — Calm copy + composer left, tactile layered product visual right */}
-      <section className="paper-hero-bg border-b border-[#E5DFD2]">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-5 pb-16 pt-14 sm:px-8 sm:pb-22 sm:pt-20 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14 lg:pb-24 lg:pt-24">
+      <section className="paper-hero-bg overflow-x-clip border-b border-[#E5DFD2]">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-6 px-4 pb-8 pt-6 sm:gap-10 sm:px-8 sm:pb-16 sm:pt-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14 lg:pb-24 lg:pt-24">
           <motion.div
             initial={{ opacity: 0.3, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
             className="min-w-0"
           >
-            <h1 className="font-display text-balance text-[2.55rem] font-extrabold leading-[1.07] tracking-[-0.035em] text-[#181614] sm:text-[3.5rem] lg:text-[3.9rem]">
+            <h1 className="font-display text-balance text-[2.1rem] font-extrabold leading-[1.08] tracking-[-0.035em] text-[#181614] sm:text-[3.35rem] lg:text-[3.9rem]">
               Own practical skills.
               <span className="block text-[#7A7165]">Build income on your terms.</span>
             </h1>
 
-            <p className="mt-5 max-w-lg text-[16px] leading-[1.68] text-[#524D45] sm:text-[17.5px]">
+            <p className="mt-3 max-w-lg text-[14.5px] leading-[1.6] text-[#524D45] sm:mt-5 sm:text-[17.5px] sm:leading-[1.68]">
               Tell us the freedom and income you want. Pick one real path, practice it step by step by hand, and ship proof.
             </p>
 
             {/* Generous, uncluttered Goal Composer */}
-            <div className="mt-9 max-w-xl rounded-2xl border border-[#DED7C9] bg-white p-4 shadow-[0_2px_10px_-4px_rgba(24,22,20,0.06)] transition-colors focus-within:border-[#181614]/40 sm:p-5">
+            <div className="mt-5 max-w-xl rounded-2xl border border-[#DED7C9] bg-white p-3.5 shadow-[0_2px_10px_-4px_rgba(24,22,20,0.06)] transition-colors focus-within:border-[#181614]/40 sm:mt-9 sm:p-5">
               <textarea
                 value={goalText}
                 onChange={(e) => setGoalText(e.target.value)}
@@ -168,13 +179,13 @@ export function GoalHomeClient() {
                     void handleDiscover();
                   }
                 }}
-                rows={2}
+                rows={3}
                 placeholder='e.g. "I want flexible work from my hometown earning ₹80,000+/month without a rigid desk job."'
-                className="w-full resize-none bg-transparent text-[15px] leading-relaxed text-[#181614] placeholder:text-[#968E80] outline-none"
+                className="w-full resize-none bg-transparent text-[14.5px] leading-relaxed text-[#181614] placeholder:text-[#968E80] outline-none sm:text-[15px]"
               />
 
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#EFEAE0] pt-4">
-                <div className="flex flex-wrap items-center gap-2">
+              <div className="mt-3 flex flex-col gap-2.5 border-t border-[#EFEAE0] pt-3 sm:mt-4 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pt-4">
+                <div className="flex min-w-0 items-center gap-2">
                   <VoiceRecorderButton
                     languageKey={preferredLang}
                     size="sm"
@@ -189,6 +200,7 @@ export function GoalHomeClient() {
                     value={preferredLang}
                     onChange={setPreferredLang}
                     compact
+                    className="flex-1 sm:flex-initial"
                   />
                 </div>
 
@@ -196,7 +208,7 @@ export function GoalHomeClient() {
                   type="button"
                   onClick={() => void handleDiscover()}
                   disabled={loading}
-                  className="inline-flex h-10 items-center gap-2 rounded-full bg-[#181614] px-6 text-[13.5px] font-semibold text-[#FAF8F4] transition-colors hover:bg-[#2E2B27] disabled:opacity-60 cursor-pointer"
+                  className="inline-flex h-10.5 w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#181614] px-6 text-[13.5px] font-semibold text-[#FAF8F4] transition-colors hover:bg-[#2E2B27] disabled:opacity-60 sm:h-10 sm:w-auto cursor-pointer"
                 >
                   {loading ? (
                     <>
@@ -213,30 +225,31 @@ export function GoalHomeClient() {
               </div>
             </div>
 
-            {/* Quiet, airy starter links */}
-            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-[#6B6358]">
+            {/* Quiet starter links — clean compact swipe rail with edge fade on mobile, airy underlines on desktop */}
+            <div className="no-scrollbar -mx-4 mt-3.5 flex items-center gap-1.5 overflow-x-auto px-4 pb-0.5 [mask-image:linear-gradient(to_right,black_86%,transparent_100%)] sm:mx-0 sm:mt-5 sm:flex-wrap sm:gap-x-5 sm:gap-y-2 sm:overflow-visible sm:px-0 sm:pb-0 sm:[mask-image:none]">
               {HERO_CHIPS.map((chip) => (
                 <button
                   key={chip.label}
                   type="button"
                   onClick={() => void handleDiscover(chip.preset)}
                   disabled={loading}
-                  className="underline decoration-[#D3CAB9] underline-offset-4 transition-colors hover:text-[#181614] hover:decoration-[#181614] cursor-pointer disabled:opacity-50"
+                  className="shrink-0 whitespace-nowrap rounded-full border border-[#DDD5C5] bg-white/85 px-2.5 py-1.5 text-[11.5px] font-medium text-[#524D45] transition-colors hover:border-[#181614]/35 hover:text-[#181614] sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:text-[13px] sm:font-normal sm:text-[#6B6358] sm:underline sm:decoration-[#D3CAB9] sm:underline-offset-4 sm:hover:decoration-[#181614] cursor-pointer disabled:opacity-50"
                 >
                   {chip.label}
                 </button>
               ))}
+              <span className="w-3 shrink-0 sm:hidden" aria-hidden />
             </div>
 
             {error && (
-              <div className="mt-5 max-w-xl flex items-start gap-2.5 rounded-xl border border-[#EABAB5] bg-[#FCECEB] px-4 py-3 text-[13px] text-[#9A2D23]">
+              <div className="mt-4 max-w-xl flex items-start gap-2.5 rounded-xl border border-[#EABAB5] bg-[#FCECEB] px-4 py-3 text-[13px] text-[#9A2D23] sm:mt-5">
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                 <span>{error}</span>
               </div>
             )}
           </motion.div>
 
-          {/* Right visual anchor: tactile layered Roadmap + Audio Episode preview */}
+          {/* Right visual anchor (desktop layered cards) / Compact Pocket Studio Deck (mobile) */}
           <div className="min-w-0">
             <HeroShowcaseVisual />
           </div>
@@ -263,28 +276,30 @@ export function GoalHomeClient() {
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-1.5 rounded-full border border-[#DDD5C5] bg-white p-1">
-                {FILTERS.map((f) => (
-                  <button
-                    key={f.key}
-                    type="button"
-                    onClick={() => setFilter(f.key)}
-                    className={cn(
-                      'rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-colors whitespace-nowrap cursor-pointer',
-                      filter === f.key
-                        ? 'bg-[#181614] text-[#FAF8F4]'
-                        : 'text-[#524D45] hover:text-[#181614]'
-                    )}
-                  >
-                    {f.label}
-                  </button>
-                ))}
+              <div className="no-scrollbar -mx-4 flex items-center overflow-x-auto px-4 sm:mx-0 sm:px-0">
+                <div className="inline-flex flex-nowrap items-center gap-0.5 rounded-full border border-[#DDD5C5] bg-white p-0.5 sm:gap-1 sm:p-1">
+                  {FILTERS.map((f) => (
+                    <button
+                      key={f.key}
+                      type="button"
+                      onClick={() => setFilter(f.key)}
+                      className={cn(
+                        'shrink-0 rounded-full px-2.5 py-1.5 text-[11.5px] font-semibold transition-colors whitespace-nowrap sm:px-3.5 sm:text-[12px] cursor-pointer',
+                        filter === f.key
+                          ? 'bg-[#181614] text-[#FAF8F4]'
+                          : 'text-[#524D45] hover:text-[#181614]'
+                      )}
+                    >
+                      {f.label}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
 
             <div className="mt-7 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
               {filteredPaths.map((p) => {
-                const isExpanded = expandedId === p.id;
+                const isExpanded = expandedIds.has(p.id);
                 const isStarting = startingPathId === p.id;
 
                 return (
@@ -393,19 +408,25 @@ export function GoalHomeClient() {
                       </div>
                     )}
 
-                    <div className="mt-auto flex items-center gap-2 pt-5">
+                    <div className="mt-4 flex items-center gap-2 border-t border-[#EFEAE0] pt-4 sm:mt-auto sm:border-0 sm:pt-5">
                       <button
                         type="button"
-                        onClick={() => setExpandedId(isExpanded ? null : p.id)}
-                        className="h-9 rounded-full border border-[#D8D0C0] px-3.5 text-[12.5px] font-medium text-[#4B463F] hover:bg-[#F1EDE4] cursor-pointer"
+                        onClick={() => toggleExpanded(p.id)}
+                        aria-expanded={isExpanded}
+                        className="inline-flex h-10 shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-full border border-[#CFC5B3] bg-[#F1EDE4] px-3.5 text-[12.5px] font-semibold text-[#181614] transition-colors hover:bg-[#E5DFD2] sm:h-9 cursor-pointer"
                       >
-                        {isExpanded ? 'Less' : 'Details'}
+                        <span>{isExpanded ? 'Less' : 'Details'}</span>
+                        {isExpanded ? (
+                          <ChevronUp className="h-3.5 w-3.5 text-[#524D45]" />
+                        ) : (
+                          <ChevronDown className="h-3.5 w-3.5 text-[#524D45]" />
+                        )}
                       </button>
                       <button
                         type="button"
                         disabled={Boolean(startingPathId)}
                         onClick={() => handleCommitPath(p.id)}
-                        className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full bg-[#181614] px-3.5 text-[12.5px] font-semibold text-[#FAF8F4] transition-colors hover:bg-[#2E2B27] disabled:opacity-60 cursor-pointer"
+                        className="inline-flex h-10 min-w-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#181614] px-3.5 text-[12.5px] font-semibold text-[#FAF8F4] transition-colors hover:bg-[#2E2B27] disabled:opacity-60 sm:h-9 cursor-pointer"
                       >
                         {isStarting ? (
                           <>
@@ -414,8 +435,8 @@ export function GoalHomeClient() {
                           </>
                         ) : (
                           <>
-                            Commit to this path
-                            <ArrowUpRight className="h-3.5 w-3.5 text-[#E5B24C]" />
+                            <span className="truncate">Commit to this path</span>
+                            <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#E5B24C]" />
                           </>
                         )}
                       </button>
@@ -433,18 +454,18 @@ export function GoalHomeClient() {
 
 export function BottomGoalBridge() {
   return (
-    <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+    <div className="mt-7 flex flex-col items-stretch justify-center gap-2.5 sm:mt-8 sm:flex-row sm:items-center sm:gap-3">
       <button
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        className="inline-flex h-11 items-center gap-2 rounded-full bg-[#181614] px-6 text-[14px] font-semibold text-[#FAF8F4] transition-colors hover:bg-[#2E2B27] cursor-pointer"
+        className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#181614] px-6 text-[14px] font-semibold text-[#FAF8F4] transition-colors hover:bg-[#2E2B27] cursor-pointer"
       >
         Describe your goal now
         <ArrowRight className="h-4 w-4 text-[#E5B24C]" />
       </button>
       <a
         href="#preview"
-        className="inline-flex h-11 items-center rounded-full border border-[#D3CAB9] bg-white px-6 text-[14px] font-medium text-[#181614] transition-colors hover:bg-[#F1EDE4]"
+        className="inline-flex h-11 items-center justify-center rounded-full border border-[#D3CAB9] bg-white px-6 text-[14px] font-medium text-[#181614] transition-colors hover:bg-[#F1EDE4]"
       >
         See a sample journey
       </a>

@@ -39,6 +39,21 @@ export function AppShell({
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [fetchedJourneys, setFetchedJourneys] = useState<JourneyRecord[]>([]);
 
+  // Lock body scroll & close mobile drawer on Escape
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setDrawerOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [drawerOpen]);
+
   // Only fetch lightly when parent didn't pass journeys (e.g. /library & /journey/*)
   useEffect(() => {
     if (initialJourneys) return;
@@ -174,8 +189,8 @@ export function AppShell({
         )}
       </div>
 
-      {/* Zone 3: Calm Account & XP Footer (padded clean of dev corner) */}
-      <div className="flex items-center justify-between border-t border-[#E5DFD2] px-4 py-3.5 pl-14 lg:pl-4">
+      {/* Zone 3: Calm Account & XP Footer */}
+      <div className="flex items-center justify-between border-t border-[#E5DFD2] px-4 py-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))]">
         <div className="flex items-center gap-2.5">
           <UserButton
             appearance={{
@@ -216,22 +231,22 @@ export function AppShell({
 
       {/* Main Content */}
       <div className="flex min-h-screen flex-1 flex-col lg:pl-[252px]">
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[#E5DFD2] bg-[#F8F6F1]/92 px-4 backdrop-blur-md lg:hidden">
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-2 border-b border-[#E5DFD2] bg-[#F8F6F1]/92 px-4 backdrop-blur-md lg:hidden">
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#DDD5C5] bg-white text-[#181614] cursor-pointer"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#DDD5C5] bg-white text-[#181614] cursor-pointer"
             aria-label="Open menu"
           >
             <Menu className="h-4 w-4" />
           </button>
-          <Link href="/" className="transition-opacity hover:opacity-80">
+          <Link href="/" className="shrink-0 transition-opacity hover:opacity-80">
             <BrandLogo />
           </Link>
           <button
             type="button"
             onClick={() => setModalOpen(true)}
-            className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#181614] text-[#FAF8F4] cursor-pointer"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#181614] text-[#FAF8F4] cursor-pointer"
             aria-label="New goal"
           >
             <Plus className="h-4 w-4 text-[#E5B24C]" />
