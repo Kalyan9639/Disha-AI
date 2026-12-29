@@ -24,7 +24,7 @@ export async function POST(req: Request) {
     }
 
     const languageCode = langKey === 'auto' ? 'auto' : getLanguageConfig(langKey).sarvamCode;
-    const filename = file instanceof File && file.name ? file.name : 'recording.webm';
+    const filename = file instanceof File && file.name ? file.name : 'recording.wav';
 
     const result = await transcribeWithSaaras({
       audioBlob: file,

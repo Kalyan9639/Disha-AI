@@ -206,7 +206,7 @@ export async function transcribeWithSaaras(params: {
 }): Promise<{ transcript: string; languageCode: string | null }> {
   const apiKey = getApiKey();
   const form = new FormData();
-  form.append('file', params.audioBlob, params.filename ?? 'voice-input.webm');
+  form.append('file', params.audioBlob, params.filename ?? 'voice-input.wav');
   form.append('model', 'saaras:v4');
   form.append('mode', params.mode ?? 'codemix');
   if (params.languageCode && params.languageCode !== 'auto') {

@@ -39,13 +39,17 @@ Desktop.ini
 .vscode/*
 !.vscode/extensions.json
 
-# Local-only notes & plans (kept on disk, not pushed to GitHub)
+# Local-only notes, plans, media & video workspaces (kept on disk, not pushed to GitHub)
 AGENTS.md
 implementation_plan.md
 technical_implementation_plan.md
 product_upgrade_implementation_plan.md
 /video-intro/
 /brand/
+*.mp4
+*.mov
+*.mkv
+*.webm
 
 # Misc / TypeScript / Deploy / Auth caches
 *.tsbuildinfo

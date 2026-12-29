@@ -4,6 +4,7 @@ import { Loader2, Mic, Square } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { LangStyleKey } from '@/lib/languages';
 import { cn } from '@/lib/utils';
+import { convertAudioBlobToWav } from '@/lib/wav-client';
 
 const MAX_RECORD_SECONDS = 28;
 
@@ -49,12 +50,12 @@ export function VoiceRecorderButton({
     }
   }
 
-  async function uploadAndTranscribe(blob: Blob) {
+  async function uploadAndTranscribe(rawBlob: Blob) {
     setStatus('transcribing');
     try {
+      const wavBlob = await convertAudioBlobToWav(rawBlob);
       const form = new FormData();
-      const ext = blob.type.includes('ogg') ? 'ogg' : blob.type.includes('mp4') ? 'm4a' : 'webm';
-      form.append('file', blob, `voice.${ext}`);
+      form.append('file', wavBlob, 'voice.wav');
       form.append('languageCode', languageKey);
 
       const res = await fetch('/api/stt', { method: 'POST', body: form });

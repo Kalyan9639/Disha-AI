@@ -18,6 +18,11 @@ import {
   isOutdatedCommodityPath,
 } from '../src/lib/schemas.ts';
 import { buildWavHeader, DEFAULT_SAMPLE_RATE, stitchPcmChunksToWav } from '../src/lib/wav.ts';
+import {
+  encodeMonoFloat32ToWav,
+  mixAndResampleToMono,
+  STT_SAMPLE_RATE,
+} from '../src/lib/wav-client.ts';
 
 test('wav.ts builds a valid RIFF/WAVE header and stitches multiple PCM chunks', () => {
   const oneSecondBytes = DEFAULT_SAMPLE_RATE * 2;
@@ -326,4 +331,30 @@ test('LocalJsonStore persists multi-journey, multi-path caching, and ordered thr
   } finally {
     await fs.rm(tmpDir, { recursive: true, force: true });
   }
+});
+
+test('wav-client.ts downmixes stereo 48kHz to mono 16kHz and encodes valid PCM WAV', () => {
+  // 6 stereo samples at 48 kHz -> 2 mono samples at 16 kHz (3:1 box average)
+  const left = new Float32Array([0.6, 0.6, 0.6, -2.0, -2.0, -2.0]);
+  const right = new Float32Array([0.2, 0.2, 0.2, 0.0, 0.0, 0.0]);
+  const mono = mixAndResampleToMono([left, right], 48000, STT_SAMPLE_RATE);
+
+  assert.equal(mono.length, 2);
+  assert.ok(Math.abs(mono[0] - 0.4) < 1e-5);
+  assert.ok(Math.abs(mono[1] - -1.0) < 1e-5);
+
+  const wavBuf = encodeMonoFloat32ToWav(mono, STT_SAMPLE_RATE);
+  const view = new DataView(wavBuf);
+  const bytes = new Uint8Array(wavBuf);
+  assert.equal(bytes.byteLength, 44 + 4);
+  assert.equal(String.fromCharCode(...bytes.slice(0, 4)), 'RIFF');
+  assert.equal(String.fromCharCode(...bytes.slice(8, 12)), 'WAVE');
+  assert.equal(String.fromCharCode(...bytes.slice(12, 16)), 'fmt ');
+  assert.equal(view.getUint16(20, true), 1); // PCM
+  assert.equal(view.getUint16(22, true), 1); // Mono
+  assert.equal(view.getUint32(24, true), 16000); // Sample rate
+  assert.equal(view.getUint16(34, true), 16); // Bits per sample
+  assert.equal(String.fromCharCode(...bytes.slice(36, 40)), 'data');
+  assert.equal(view.getUint32(40, true), 4);
+  assert.equal(view.getInt16(46, true), -32768);
 });
